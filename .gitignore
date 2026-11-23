@@ -1,0 +1,14 @@
+# Private AI package and data (never committed)
+*.onnx
+*.npy
+model*/
+zainab_*/
+wheelhouse/
+results/
+*.zip
+
+# Python / OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
