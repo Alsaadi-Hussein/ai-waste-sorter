@@ -2,6 +2,9 @@
 
 Every milestone of the AI Waste Sorter, newest first.
 
+## 2026-11-23 — Project published
+- Repository opened as a public portfolio of the build (all rights reserved).
+
 ## 2026-11-23 — First on-device classification ✅
 - AI package installed **offline** on Raspberry Pi 5 (ONNX Runtime 1.22.0, Python 3.13.5) after the Pi's internet proved unreliable.
 - Interactive sorting loop (`pi/sorter/sort_loop.py`) running with the real camera.
