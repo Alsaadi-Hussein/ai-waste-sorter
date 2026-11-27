@@ -113,8 +113,7 @@ The build log lives in [`TIMELINE.md`](TIMELINE.md), updated with every mileston
 ```
 ├── pi/
 │   ├── sorter/      # Pi 5 integration: IR-triggered sorter, LCD driver, setup scripts
-│   ├── ir/          # IR sensor check
-│   └── oled/        # SPI OLED bring-up (replaced by I2C LCD)
+│   └── ir/          # IR sensor check
 ├── docs/
 │   ├── hardware/    # wiring, GPIO map
 │   ├── results/     # test reports
