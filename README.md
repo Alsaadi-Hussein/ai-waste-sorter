@@ -4,8 +4,8 @@
 
 حاوية ذكية مبنية على Raspberry Pi 5. الكاميرا تصوّر كل قطعة نفايات، والذكاء الاصطناعي يصنّفها على الجهاز نفسه بدون إنترنت، وبعدين القاعدة الدوّارة توصّلها للحاوية الصحيحة من أصل أربع حاويات.
 
-> **الحالة:** قيد التطوير · مرحلة الكاميرا والذكاء الاصطناعي ✅ · مرحلة الحركة والبوابة ⏳
-> **Status:** Work in progress · Vision & AI stage ✅ · Motion & gate stage ⏳
+> **الحالة:** قيد التطوير · الكاميرا والذكاء الاصطناعي ✅ · حساس IR والشاشة ✅ · الحركة والبوابة ⏳
+> **Status:** Work in progress · Vision & AI ✅ · IR trigger & status display ✅ · Motion & gate ⏳
 
 | | |
 |---|---|
@@ -17,6 +17,8 @@
 ---
 
 ## كيف يشتغل · How it works
+
+**Hands-free cycle:** an item is placed → the IR sensor fires → the camera captures → the model classifies on the Pi → the LCD shows the bin and confidence.
 
 ```mermaid
 flowchart LR
@@ -80,9 +82,9 @@ pie title Average cycle time 2.95 s
 | 5MP camera (OV5647) | CSI, 15-pin → 22-pin "Standard–Mini" cable |
 | Stepper + driver | Rotates the bin carousel *(planned)* |
 | Hall sensor + magnet | Homing / zero position *(planned)* |
-| IR sensor | Wakes camera & lighting *(planned)* |
+| IR sensor HW-201 | Triggers each capture automatically ✅ |
 | 2× servo | Two-flap gate *(planned)* |
-| Waveshare 2.42" OLED (SSD1309) | Status display, under investigation |
+| LCD 16×2 + PCF8574 (I2C) | Status display: READY / SCANNING / result ✅ |
 
 Wiring and GPIO map: [`docs/hardware/wiring.md`](docs/hardware/wiring.md)
 
@@ -101,7 +103,8 @@ The build log lives in [`TIMELINE.md`](TIMELINE.md), updated with every mileston
 | 2026-11-21 | AI package verified & prepared for Pi 5 (Python 3.13, ARM64) |
 | 2026-11-22 | Mechanical design review (20 STL parts) |
 | 2026-11-23 | **First on-device classification: 9/9** |
-| next | IR trigger, persistent camera, stepper + Hall homing, gate, KiCad board |
+| 2026-11-27 | **Hands-free sorting:** IR trigger → camera → AI → LCD result |
+| next | Persistent camera, stepper + Hall homing, gate, KiCad board |
 
 ---
 
@@ -109,8 +112,9 @@ The build log lives in [`TIMELINE.md`](TIMELINE.md), updated with every mileston
 
 ```
 ├── pi/
-│   ├── sorter/      # Pi 5 integration: interactive sorting loop, online & offline setup
-│   └── oled/        # SPI OLED bring-up & low-level test
+│   ├── sorter/      # Pi 5 integration: IR-triggered sorter, LCD driver, setup scripts
+│   ├── ir/          # IR sensor check
+│   └── oled/        # SPI OLED bring-up (replaced by I2C LCD)
 ├── docs/
 │   ├── hardware/    # wiring, GPIO map
 │   ├── results/     # test reports

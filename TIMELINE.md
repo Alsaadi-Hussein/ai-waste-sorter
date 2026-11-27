@@ -2,6 +2,12 @@
 
 Every milestone of the AI Waste Sorter, newest first.
 
+## 2026-11-27 — Hands-free sorting ✅
+- **IR trigger:** HW-201 obstacle sensor on GPIO17 (3.3 V). An item must stay in view 0.4 s before capture, so passing hands don't trigger it.
+- **Status display:** the SPI OLED was dropped and replaced by a 16×2 LCD on I2C (PCF8574), driven by a small dependency-free driver (`pi/sorter/lcd1602.py`).
+- **`sort_ir.py`:** place an item → IR fires → camera captures → model classifies → LCD shows `READY` / `SCANNING...` / `PLASTIC 98%` with cycle time. Every attempt is saved for review and training.
+- Lesson from the OLED: the vendor demo runs SPI at 1 MHz, while our first code used the library default, which is much faster than long jumper wires allow.
+
 ## 2026-11-23 — Project published
 - Repository opened as a public portfolio of the build (all rights reserved).
 
@@ -29,7 +35,8 @@ Every milestone of the AI Waste Sorter, newest first.
 - 5MP camera connected with a 15-pin → 22-pin cable; first captures with `rpicam-still`.
 
 ## Next
-- [ ] Persistent camera + IR trigger (target: under 1 s per item)
+- [x] IR trigger
+- [ ] Persistent camera (target: under 1 s per item)
 - [ ] Stepper + Hall homing, two-servo gate
 - [ ] Wider test campaign ([`docs/test-plan.md`](docs/test-plan.md))
 - [ ] Pi 5 carrier board in KiCad
